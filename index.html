@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TIGER PREDICTOR 4.O</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,Arial;}
+
+body{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: radial-gradient(circle at top,#ffb703,#04070c 65%);
+  overflow:hidden;
+  color:#fff;
+}
+
+/* floating glow */
+body::before{
+  content:'';
+  position:absolute;
+  width:650px;height:650px;
+  background:linear-gradient(45deg,#ffb703,#ff8800,#ffb703);
+  filter:blur(130px);
+  animation:float 8s infinite alternate;
+}
+@keyframes float{
+  from{transform:translate(-200px,-200px);}
+  to{transform:translate(200px,200px);}
+}
+
+.card{
+  position:relative;
+  width:360px;
+  padding:28px 20px 35px;
+  background:rgba(0,0,0,0.72);
+  border-radius:22px;
+  text-align:center;
+  box-shadow:0 0 45px rgba(255,183,3,.7);
+  z-index:2;
+  animation:pop .9s ease;
+}
+@keyframes pop{
+  from{transform:scale(.7);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+/* TIGER LOGO */
+.logo{
+  width:110px;
+  height:110px;
+  border-radius:50%;
+  border:4px solid #ffb703;
+  box-shadow:0 0 25px #ffb703;
+  margin-bottom:10px;
+  animation:pulse 1.6s infinite;
+}
+@keyframes pulse{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.08)}
+  100%{transform:scale(1)}
+}
+
+.top{
+  font-size:13px;
+  font-weight:700;
+  color:#ffb703;
+  letter-spacing:1px;
+  margin-bottom:10px;
+}
+
+h1{font-size:26px;margin-bottom:6px;}
+.sub{font-size:14px;color:#ccc;margin-bottom:18px}
+
+/* JOIN BUTTON */
+.join-btn{
+  display:block;
+  width:100%;
+  padding:15px;
+  border-radius:50px;
+  background:linear-gradient(90deg,#ffb703,#ff8800,#ffb703);
+  color:#000;
+  font-weight:700;
+  text-decoration:none;
+  margin:12px 0;
+  box-shadow:0 0 25px #ffb703;
+  animation:btnpulse 1.3s infinite;
+}
+@keyframes btnpulse{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.05)}
+  100%{transform:scale(1)}
+}
+
+/* CIRCULAR TIMER */
+.timer-box{
+  margin:18px auto;
+  width:120px;
+  height:120px;
+  position:relative;
+}
+svg{transform:rotate(-90deg)}
+circle{
+  fill:none;
+  stroke-width:10;
+  stroke-linecap:round;
+}
+.bg{stroke:#333}
+.progress{
+  stroke:#ffb703;
+  stroke-dasharray:314;
+  stroke-dashoffset:0;
+  filter:drop-shadow(0 0 8px #ffb703);
+}
+.time-text{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  font-size:26px;
+  font-weight:700;
+  color:#ffb703;
+}
+
+/* LIVE USERS */
+.live{
+  margin-top:10px;
+  font-size:14px;
+  color:#0f0;
+}
+.live span{
+  font-weight:700;
+  color:#00ff9d;
+}
+
+/* FOOTER */
+.dis{
+  font-size:11px;
+  color:#888;
+  margin-top:20px;
+}
+footer{
+  font-size:11px;
+  color:#666;
+  margin-top:8px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <div class="top">100% WORKING MODE • JOIN TELEGRAM</div>
+
+  <!-- TIGER LOGO -->
+  <img class="logo"
+       src="photo_6116330822089510576_x.jpg"
+       alt="Tiger Logo">
+
+  <h1>🐯 TIGER PREDICTOR 4.O</h1>
+  <div class="sub">Premium Hack Predictions • Trusted • Accurate</div>
+
+  <a class="join-btn" href="https://t.me/+cTjbOtutq28xYTc9">
+    🚀 Join Telegram Now
+  </a>
+
+  <!-- NEON COUNTDOWN -->
+  <div class="timer-box">
+    <svg width="120" height="120">
+      <circle class="bg" cx="60" cy="60" r="50"></circle>
+      <circle class="progress" cx="60" cy="60" r="50"></circle>
+    </svg>
+    <div class="time-text" id="time">5</div>
+  </div>
+
+  <!-- LIVE USERS -->
+  <div class="live">
+    🔥 Live Users Joined: <span id="users">1284</span>
+  </div>
+
+  <a class="join-btn" href="https://t.me/+cTjbOtutq28xYTc9">
+    🔥 Join Telegram Now
+  </a>
+
+  <div class="dis">
+    Disclaimer: Informational only.100% profit guarantee.
+  </div>
+
+  <footer>© 2025 TIGER PREDICTOR 4.O</footer>
+</div>
+
+<script>
+/* COUNTDOWN */
+let time = 5;
+const timeEl = document.getElementById("time");
+const circle = document.querySelector(".progress");
+const link = "https://t.me/+cTjbOtutq28xYTc9";
+const circumference = 314;
+
+const timer = setInterval(()=>{
+  time--;
+  timeEl.innerText = time;
+  circle.style.strokeDashoffset = circumference - (time/5)*circumference;
+
+  if(time<=0){
+    clearInterval(timer);
+    window.location.href = link;
+  }
+},1000);
+
+/* FAKE LIVE USERS */
+let users = 1284;
+setInterval(()=>{
+  users += Math.floor(Math.random()*3)+1;
+  document.getElementById("users").innerText = users;
+},2500);
+</script>
+
+</body>
+</html>
